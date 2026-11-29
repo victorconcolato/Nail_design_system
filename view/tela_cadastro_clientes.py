@@ -6,8 +6,6 @@ class Tela_Cadastro(QWidget):
         super().__init__()
         #Criação do layout
         layout = QVBoxLayout()
-        #Tamanho da tela
-        self.resize(800,600)
 
         #Nome da aba da tela
         self.setWindowTitle("Cadastro de Clientes")
@@ -61,12 +59,23 @@ class Tela_Cadastro(QWidget):
         self.botao_salvar = QPushButton("Salvar")
         layout.addWidget(self.botao_salvar)
         self.botao_salvar.clicked.connect(self.salvar)
+        
 
         #Inclusão do layout na janela
         self.setLayout(layout)
 
+
+    def limpar_campos(self):
+        self.input_nome.clear()
+        self.input_endereco.clear()
+        self.input_whatsapp.clear()
+        self.input_alergia.clear()
+        self.input_unha.clear()
+        self.input_obs.clear()
     
     def salvar(self):
+        import sqlite3
+        from banco_dados import inserir_cadastro_cliente
         cliente = {
         'Nome': self.input_nome.text(),
         'Endereço': self.input_endereco.text(),
@@ -74,4 +83,5 @@ class Tela_Cadastro(QWidget):
         "Alergia": self.input_alergia.text(),
         "Tipo de Unha": self.input_unha.text(),
         "Observações": self.input_obs.toPlainText()}
-        print(cliente)
+        inserir_cadastro_cliente(cliente)
+        self.limpar_campos()
