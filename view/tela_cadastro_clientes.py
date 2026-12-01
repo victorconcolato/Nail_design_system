@@ -85,3 +85,4 @@ class Tela_Cadastro(QWidget):
         "Observações": self.input_obs.toPlainText()}
         inserir_cadastro_cliente(cliente)
         self.limpar_campos()
+

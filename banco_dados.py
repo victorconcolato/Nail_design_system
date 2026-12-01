@@ -3,7 +3,7 @@ def criar_tabela_clientes():
     conexao = sqlite3.connect("bd_nail_design.db")
     cursor = conexao.cursor()
 
-    criacao_bd = """
+    criacao_tabela_clientes = """
     CREATE TABLE IF NOT EXISTS Clientes(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     Nome TEXT NOT NULL,
@@ -13,8 +13,8 @@ def criar_tabela_clientes():
     Tipo_unha TEXT,
     Observacoes TEXT)
     """
-
-    cursor.execute(criacao_bd)
+    cursor.execute(criacao_tabela_clientes) 
+    
     conexao.commit()
     cursor.close()
     conexao.close()
@@ -50,3 +50,29 @@ def inserir_cadastro_cliente(cliente:dict):
     cursor.close()
     conexao.close()
 
+
+def consultar_nome_clientes():
+    import sqlite3
+    conexao = sqlite3.connect("bd_nail_design.db")
+    cursor = conexao.cursor()
+
+    comando_sqlite = "SELECT nome FROM Clientes "
+
+    cursor.execute(comando_sqlite)
+    consulta = cursor.fetchall()
+    cursor.close()
+    conexao.close()
+    return consulta
+
+def salvar_agendamento(dicionario):
+    import sqlite3
+    
+    conexao = sqlite3.connect("bd_nail_design.db")
+    cursor = conexao.cursor()
+    
+    comando_sqlite = "INSERT INTO Agendamento(Nome, Data, Serviço) VALUES (?,?,?)"
+
+    cursor.execute(comando_sqlite,(dicionario["Nome"],dicionario["Data"],dicionario["Serviço"]))
+    conexao.commit()
+    cursor.close()
+    conexao.close()
